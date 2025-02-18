@@ -7,6 +7,16 @@ Here we add several scripts for the training.
 ## Package Installation 
 
 
+### Pennylane and Lightning-GPU (Beast):
+
+```
+module load python
+# To install Lightning-GPU with NVIDIA CUDA support, the following packages need to be installed
+pip install nvidia-cuda-runtime-cu12
+pip install custatevec_cu12
+pip install pennylane-lightning-gpu 
+```
+
 
 ### ipie software Installation (Beast):
 
