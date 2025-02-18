@@ -4,6 +4,14 @@
 
 Here we add several scripts for the training. 
 
+### Goals 
+
+This training aims to equip students with the knowledge and practical skills necessary to apply quantum computing (QC) and high-performance computing (HPC) techniques to problems in chemistry and physics, with a special focus on quantum chemistry simulations, variational algorithms, and Monte Carlo methods.
+
+### Tools
+
+The primary software tools used in this training include the PennyLane library for variational quantum algorithms, IPIE and Cirq for Quantum Monte Carlo simulations, and Lightning-PennyLane for high-performance classical simulations.
+
 ## Package Installation 
 
 
