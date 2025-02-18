@@ -1,5 +1,29 @@
-# qsim-fermions
+# Quantum Simulation of Fermions 
 
+## Description
+
+Here we add several scripts for the training. 
+
+## Package Installation 
+
+
+
+### ipie software Installation (Beast):
+
+```
+module load openmpi cuda
+pip install requirements.txt mpi4py 
+pip install cupy-cuda11x
+pip install -e .[mpi]
+```
+
+### ipie Example for MPI:
+
+```
+python input_generator.py
+python pyscf_to_ipie.py -i scf.chk -j input.json
+mpirun -np 3 python path/bin/ipie input.json > output.dat 
+```
 
 
 ## Getting started
@@ -15,14 +39,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab-int.srv.lrz.de/qct-training/qsim-fermions.git
+git remote add origin https://gitlab.lrz.de/qct-training-materials/qsim-fermions-training.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://gitlab-int.srv.lrz.de/qct-training/qsim-fermions/-/settings/integrations)
+- [ ] [Set up project integrations](https://gitlab.lrz.de/qct-training-materials/qsim-fermions-training/-/settings/integrations)
 
 ## Collaborate with your team
 
