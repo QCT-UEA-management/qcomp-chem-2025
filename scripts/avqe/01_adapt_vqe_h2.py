@@ -29,7 +29,7 @@ print('E(FCI) = %.12f' % E_FCI)
 symbols = ["H", "H"]
 geometry = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, conversion_factor*re]])
 molecule = qchem.Molecule(symbols, geometry)
-H, qubits = qchem.molecular_hamiltonian(molecule)
+H, num_qubits = qchem.molecular_hamiltonian(molecule)
 
 # Get Hartree-Fock (HF) reference state
 hf_state = qchem.hf_state(electrons = 2, orbitals = 4)
@@ -48,7 +48,9 @@ operator_pool = doubles_excitations + singles_excitations
 # -------------------------------
 # 3. Define Quantum Circuit and Optimizer.
 # -------------------------------
-dev = qml.device("default.qubit", wires=qubits)
+dev = qml.device("default.qubit", wires = num_qubits)
+#dev = qml.device("lightning.gpu", wires = num_qubits)
+
 
 @qml.qnode(dev)
 def circuit():

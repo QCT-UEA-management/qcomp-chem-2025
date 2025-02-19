@@ -55,6 +55,8 @@ operator_pool = doubles_excitations + singles_excitations
 # 3. Define Quantum Circuit and Optimizer.
 # -------------------------------
 dev = qml.device("default.qubit", wires = num_qubits)
+#dev = qml.device("lightning.gpu", wires = num_qubits)
+
 
 @qml.qnode(dev)
 def circuit():
