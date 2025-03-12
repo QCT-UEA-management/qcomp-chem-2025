@@ -34,7 +34,8 @@ H, num_qubits = qchem.molecular_hamiltonian(
     active_electrons = 2,
     active_orbitals = 5
     )
-print(num_qubits)
+
+
 # Get Hartree-Fock (HF) reference state
 # If an active space is defined, electrons is the number of active electrons.
 # If an active space is defined, orbitals is the number of active spin-orbitals.

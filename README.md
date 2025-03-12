@@ -6,24 +6,35 @@ Here we add several scripts for the training.
 
 ### Goals 
 
-This training aims to equip students with the knowledge and practical skills necessary to apply quantum computing (QC) and high-performance computing (HPC) techniques to problems in chemistry and physics, with a special focus on quantum chemistry simulations, variational algorithms, and Monte Carlo methods.
+This training aims to equip students with the knowledge and 
+practical skills necessary to apply quantum computing (QC) and 
+high-performance computing (HPC) techniques to problems in 
+chemistry and physics, with a special focus on quantum chemistry 
+simulations, variational algorithms, and Monte Carlo methods.
 
 ### Tools
 
-The primary software tools used in this training include the PennyLane library for variational quantum algorithms, IPIE and Cirq for Quantum Monte Carlo simulations, and Lightning-PennyLane for high-performance classical simulations.
+The primary software tools used in this training include 
+the PennyLane library for variational quantum algorithms, IPIE and 
+Cirq for Quantum Monte Carlo simulations, and Lightning-PennyLane for 
+high-performance classical simulations.
 
 ## Package Installation 
 
 
-### Pennylane and Lightning-GPU (Beast):
+### Pennylane and Lightning-GPU:
+
+To install Lightning-GPU with NVIDIA CUDA support, 
+using Python@3.11.0 the following packages need to be 
+installed in a virtuan environment for the students.
+
 
 ```
-module load python
-# To install Lightning-GPU with NVIDIA CUDA support, the following packages need to be installed
 pip install nvidia-cuda-runtime-cu12
 pip install custatevec_cu12
 pip install pennylane-lightning-gpu 
 ```
+
 
 
 ### ipie software Installation (Beast):

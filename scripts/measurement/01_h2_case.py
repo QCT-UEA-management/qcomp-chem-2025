@@ -34,11 +34,3 @@ def cost_circuit(params):
     ansatz(params, wires=range(num_qubits))
     return qml.expval(H)
 
-
-from jax import random as random
-key, scale = random.PRNGKey(0), jnp.pi
-params = random.normal(key, shape=(len(singles) + len(doubles),)) * scale
-with qml.Tracker(dev) as tracker:  # track the number of executions
-    print("Cost function value:", cost_circuit(params))
-
-print("Number of quantum evaluations:", tracker.totals['executions'])

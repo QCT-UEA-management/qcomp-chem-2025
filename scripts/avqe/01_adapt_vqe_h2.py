@@ -31,6 +31,7 @@ geometry = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, conversion_factor*re]])
 molecule = qchem.Molecule(symbols, geometry)
 H, num_qubits = qchem.molecular_hamiltonian(molecule)
 
+
 # Get Hartree-Fock (HF) reference state
 hf_state = qchem.hf_state(electrons = 2, orbitals = 4)
 
