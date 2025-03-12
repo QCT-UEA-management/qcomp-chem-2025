@@ -7,7 +7,7 @@ import pyscf
 # -------------------------------------------------
 # 0. FCI Classical Calculation for H2 using PySCF
 # -------------------------------------------------------
-conversion_factor = 1.8897259886  # value of 1 Angstrom in a.u
+
 re = 0.74
 mol = pyscf.M(
     atom = 'H 0 0 0; H 0 0 0.74',  # in Angstrom
@@ -27,8 +27,8 @@ print('E(FCI) = %.12f' % E_FCI)
 # 1. Define Molecular System for PennyLane lib.
 # -------------------------------
 symbols = ["H", "H"]
-geometry = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, conversion_factor*re]])
-molecule = qchem.Molecule(symbols, geometry)
+geometry = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, re]])
+molecule = qchem.Molecule(symbols, geometry, unit="angstrom")
 H, num_qubits = qchem.molecular_hamiltonian(molecule)
 
 

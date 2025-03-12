@@ -1,10 +1,7 @@
 # Quantum Simulation of Fermions 
 
-## Description
 
-Here we add several scripts for the training. 
-
-### Goals 
+## Goals 
 
 This training aims to equip students with the knowledge and 
 practical skills necessary to apply quantum computing (QC) and 
@@ -12,7 +9,34 @@ high-performance computing (HPC) techniques to problems in
 chemistry and physics, with a special focus on quantum chemistry 
 simulations, variational algorithms, and Monte Carlo methods.
 
-### Tools
+
+## Training Roadmap
+
+#### Who are we? 
+- LRZ and QCT in a nutshell
+
+#### Quantum Computing
+- Why Quantum Computing? Introduction to key concepts
+
+#### Variational Quantum Algorithms (VQA)
+- **VQA Introduction**
+  - Theory (20 mins)
+  - Brief hands-on example
+
+- **Adaptive VQE (AVQE)**
+  - Theory introduction (20 mins)
+  - Detailed hands-on example with a simple 1D Hamiltonian
+
+- **Execute AVQE on LRZ high-performance systems**
+
+- **Benchmarking and optimization of AVQE on quantum simulators**
+
+#### Measurement Optimization
+- Introduction to measurement optimization
+- Optimize and benchmark AVQE with measurement optimization techniques
+
+
+## Software Tools
 
 The primary software tools used in this training include 
 the PennyLane library for variational quantum algorithms, IPIE and 
