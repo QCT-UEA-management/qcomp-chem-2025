@@ -1,14 +1,12 @@
 import pennylane as qml
 import functools
-import jax
 import numpy as np
 import time
 import matplotlib.pyplot as plt
 from pennylane import qchem
 import pyscf
-import pennylane.numpy as pnp  # Use PennyLane's NumPy for differentiability
+import pennylane.numpy as pnp  
 
-jax.config.update("jax_enable_x64", True)
 
 # -------------------------------------------------
 # 0. FCI Classical Calculation for H2 using PySCF
@@ -120,4 +118,5 @@ plt.xlabel("Iteration")
 plt.ylabel("Energy (Hartree)")
 plt.title("Energy Convergence in VQE Optimization")
 plt.legend()
-plt.savefig("07_energy_convergence.pdf", format="pdf")
+plt.show()
+#plt.savefig("07_energy_convergence.pdf", format="pdf")
