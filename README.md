@@ -81,3 +81,17 @@ We welcome questions, feedback, and contributions. Feel free to reach out to us 
 ## License
 For open source projects, say how it is licensed.
 
+
+## References 
+
+
+MPI
+
+[1] https://mpi4py.readthedocs.io/en/stable/
+
+Noise Mitigation:
+
+[2] https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.180509
+
+[3] https://journals.aps.org/prx/abstract/10.1103/PhysRevX.7.021050
+
