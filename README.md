@@ -39,8 +39,7 @@ simulations and variational algorithms.
 ## Software Tools
 
 The primary software tools used in this training include 
-the PennyLane library for variational quantum algorithms, IPIE and 
-Cirq for Quantum Monte Carlo simulations, and Lightning-PennyLane for 
+the PennyLane library for variational quantum algorithms and Lightning-PennyLane for 
 high-performance classical simulations.
 
 ## Package Installation 
