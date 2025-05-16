@@ -1,4 +1,4 @@
-
+import numpy as np
 
 class ConvergenceTracker:
     def __init__(self, tol, patience):
@@ -50,3 +50,37 @@ def plot_energy_convergence(energy_values, E_FCI):
     plt.tight_layout()
     plt.savefig("../images/01_vqe_h2.pdf", dpi=300, bbox_inches='tight')
     plt.close()
+
+
+
+def format_statevector_ket(state, tol=1e-6):
+    """
+    Convert a statevector into a readable string in Dirac (ket) notation.
+    
+    Args:
+        state (array-like): A quantum statevector (complex amplitudes).
+        tol (float): Threshold below which amplitudes are considered zero.
+        
+    Returns:
+        str: Human-readable representation in the form "a|000⟩ + b|101⟩ + ..."
+    """
+    num_qubits = int(np.log2(len(state)))
+    terms = []
+
+    for i, amp in enumerate(state):
+        if np.abs(amp) > tol:
+            # Format the binary basis state (e.g., 3 → '11' for 2 qubits)
+            basis = format(i, f"0{num_qubits}b")
+            
+            # Format complex amplitudes nicely
+            amp_str = ""
+            if np.isclose(amp.imag, 0, atol=tol):
+                amp_str = f"{amp.real:.3f}"
+            elif np.isclose(amp.real, 0, atol=tol):
+                amp_str = f"{amp.imag:.3f}j"
+            else:
+                amp_str = f"({amp.real:.3f}{amp.imag:+.3f}j)"
+
+            terms.append(f"{amp_str}|{basis}⟩")
+
+    return " + ".join(terms)
