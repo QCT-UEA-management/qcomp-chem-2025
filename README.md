@@ -99,3 +99,7 @@ Noise Mitigation:
 
 [3] https://journals.aps.org/prx/abstract/10.1103/PhysRevX.7.021050
 
+
+Active-Space reduction:
+
+[4] https://arxiv.org/abs/2009.01872
