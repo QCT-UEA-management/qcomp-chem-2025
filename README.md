@@ -93,13 +93,15 @@ MPI
 
 [1] https://mpi4py.readthedocs.io/en/stable/
 
-Noise Mitigation:
+Error mitigation:
 
 [2] https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.180509
 
 [3] https://journals.aps.org/prx/abstract/10.1103/PhysRevX.7.021050
 
+[4] https://quantum-journal.org/papers/q-2022-08-11-774/
+
 
 Active-Space reduction:
 
-[4] https://arxiv.org/abs/2009.01872
+[5] https://arxiv.org/abs/2009.01872
