@@ -36,28 +36,15 @@ simulations and variational algorithms.
 - Optimize and benchmark AVQE with measurement optimization techniques
 
 
-## Software Tools
+## Python environment
 
-The primary software tools used in this training include 
-the PennyLane library for variational quantum algorithms and Lightning-PennyLane for 
-high-performance classical simulations.
+To set the virtual environment use the following commands:
 
-## Package Installation 
-
-
-### Pennylane and Lightning-GPU:
-
-To install Lightning-GPU with NVIDIA CUDA support, 
-using Python@3.11.0 the following packages need to be 
-installed in a virtuan environment for the students.
-
-
+```bash
+uv venv --python 3.11
+source .venv/bin/activate
+uv pip install -r requirements.lock
 ```
-pip install nvidia-cuda-runtime-cu12
-pip install custatevec_cu12
-pip install pennylane-lightning-gpu 
-```
-
 
 ## Getting started
 
