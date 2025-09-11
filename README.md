@@ -10,6 +10,34 @@ chemistry and physics, with a special focus on quantum chemistry
 simulations and variational algorithms.
 
 
+## Python environment
+
+You can reproduce the environment used for this training in a Mac or QLM2 cluster.
+
+For QLM2: 
+
+```bash
+uv venv --python 3.11
+source .venv/bin/activate
+uv pip sync requirements_qlm.lock
+```
+
+For MAC
+
+```bash
+uv venv --python 3.11
+source .venv/bin/activate
+uv pip sync requirements_mac.lock
+```
+
+If you are contributing and add a new package, updat ethe requirements:
+
+```bash
+uv pip freeze --python 3.11 > requirements_qlm.lock
+```
+
+
+
 ## Training Roadmap
 
 #### Who are we? 
@@ -36,15 +64,7 @@ simulations and variational algorithms.
 - Optimize and benchmark AVQE with measurement optimization techniques
 
 
-## Python environment
 
-To set the virtual environment use the following commands:
-
-```bash
-uv venv --python 3.11
-source .venv/bin/activate
-uv pip install -r requirements.lock
-```
 
 ## Getting started
 
