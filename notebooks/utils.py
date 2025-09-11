@@ -1,7 +1,7 @@
 import numpy as np
 
 class ConvergenceTracker:
-    def __init__(self, tol, patience):
+    def __init__(self, tol=1e-6, patience=5):
         self.tol = tol
         self.patience = patience
         self.counter = 0
