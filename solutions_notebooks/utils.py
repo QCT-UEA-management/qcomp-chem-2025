@@ -21,9 +21,11 @@ class ConvergenceCallback:
         self.patience = patience
         self.prev_energy = None
         self.counter = 0
+        self.num_iterations = 0
 
     def __call__(self, xk):
         current_energy = self.cost_fn(xk)
+        self.num_iterations += 1
         if self.prev_energy is not None:
             diff = abs(current_energy - self.prev_energy)
             if diff < self.tol:
@@ -32,7 +34,7 @@ class ConvergenceCallback:
                 self.counter = 0
             if self.counter >= self.patience:
                 print(f"Converged: energy diff < {self.tol} for {self.patience} steps.")
-                raise StopIteration
+                #raise StopIteration
         self.prev_energy = current_energy
     
 
