@@ -2,96 +2,117 @@ import functools
 import numpy as np
 import pennylane as qml
 from pennylane import qchem
-from functools import partial
-from pennylane.transforms import fold_global, poly_extrapolate, decompose, mitigate_with_zne
+import pennylane.numpy as pnp  
+from utils import format_statevector_ket
 
 ##############################################################################
-# 1) H2 molecule (equilibrium distance ~0.74 Å) and Hamiltonian
+# Define the molecular system (H2 molecule at equilibrium distance ~0.74 Å)
 ##############################################################################
-symbols = ["H", "H"]
-geometry = np.array([[0.0, 0.0, 0.0],
-                     [0.0, 0.0, 0.74]])  # Angstrom
+
+symbols = ["H", "H"]  # Atoms
+geometry = np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.74]]) # (Å)
 electrons = 2
 
+# Build the molecule and molecular Hamiltonian
 molecule = qchem.Molecule(symbols, geometry, charge=0, mult=1, unit="angstrom")
 H, num_qubits = qchem.molecular_hamiltonian(molecule)
-print("Number of qubits:", num_qubits)
-print("Hamiltonian:\n", H)
+
+# Use a simulator backend
+dev = qml.device("default.qubit", wires=num_qubits)
 
 ##############################################################################
-# 2) HF state and UCCSD ansatz
+# Define reference Hartree–Fock (HF) state
 ##############################################################################
-hf_state = qchem.hf_state(electrons, num_qubits)
+
+hf_state = qml.qchem.hf_state(electrons, num_qubits)
+
+##############################################################################
+# Define UCCSD ansatz
+##############################################################################
+
+# Generate single and double excitations
 singles, doubles = qchem.excitations(electrons, num_qubits)
 s_wires, d_wires = qchem.excitations_to_wires(singles, doubles)
 
+# Wrap UCCSD ansatz with partial to fix HF state and excitation wires
 ansatz = functools.partial(
-    qml.UCCSD,
-    init_state=hf_state,
-    s_wires=s_wires,
-    d_wires=d_wires,
+    qml.UCCSD, init_state=hf_state, s_wires=s_wires, d_wires=d_wires
 )
 
 ##############################################################################
-# 3) Load pre-optimized VQE parameters
+# QNodes to prepare quantum states
 ##############################################################################
+
+@qml.qnode(dev)
+def prepare_hf_state():
+    """Prepare the Hartree–Fock reference state."""
+    qml.BasisState(hf_state, wires=range(num_qubits))
+    return qml.state()
+
+@qml.qnode(dev)
+def prepare_uccsd_state(params):
+    """Prepare the UCCSD state with given parameters."""
+    ansatz(params, wires=range(num_qubits))
+    return qml.state()
+
+##############################################################################
+# Load optimized VQE parameters and visualize states
+##############################################################################
+
 params = np.load("h2_vqe_optimized_params.npy")
-print("Loaded optimized parameters from file.")
+
+# Compute both states
+uccsd_state = prepare_uccsd_state(params)
+hf_full_state = prepare_hf_state()
+
+# Pretty-print the statevectors in ket notation
+print(f"|Ψ⟩ (UCCSD state) = {format_statevector_ket(uccsd_state)}")
+print(f"|HF⟩ (Hartree–Fock) = {format_statevector_ket(hf_state)}")
 
 ##############################################################################
-# 4) Devices
+# Overlap estimation using the Hadamard test
 ##############################################################################
-ideal_dev = qml.device("default.qubit", wires=num_qubits)
 
-base_mixed = qml.device("default.mixed", wires=num_qubits)
+# Select an ancillary qubit (use one beyond the system qubits)
+ancilla_wire = num_qubits  
 
-# Add device-level noise model
-fcond = qml.noise.wires_in(range(num_qubits))
-noise = qml.noise.partial_wires(qml.AmplitudeDamping, 0.00001)  # adjust strength
-noise_model = qml.NoiseModel({fcond: noise})
-noisy_dev = qml.add_noise(base_mixed, noise_model=noise_model)
+# Redefine device with ancilla included
+dev_overlap = qml.device("default.qubit", wires=num_qubits + 1)
 
-##############################################################################
-# 5) QNodes (unitary-only, noise handled by the device)
-##############################################################################
-@qml.qnode(ideal_dev)
-def energy_ideal(th):
-    ansatz(th, wires=range(num_qubits))
-    return qml.expval(H)
+def hf_circuit():
+    """Subcircuit preparing the HF state on the system qubits."""
+    qml.BasisState(hf_state, wires=range(num_qubits))
 
-# Noisy QNode (unmitigated) with decomposition
-@partial(qml.transforms.decompose, gate_set={"RY", "RX", "RZ", "CNOT"})
-@qml.qnode(noisy_dev)
-def energy_noisy(th):
-    ansatz(th, wires=range(num_qubits))
-    return qml.expval(H)
+def uccsd_circuit(params):
+    """Subcircuit preparing the UCCSD state on the system qubits."""
+    ansatz(params, wires=range(num_qubits))
 
-# Noisy QNode (mitigated with ZNE)
-@partial(
-    mitigate_with_zne,
-    scale_factors=[1.0, 2.0, 3.0],
-    folding=fold_global,
-    extrapolate=poly_extrapolate,
-    extrapolate_kwargs={"order": 2},
-    reps_per_factor=5,
-)
-@partial(qml.transforms.decompose, gate_set={"RY", "RX", "RZ", "CNOT"})
-@qml.qnode(noisy_dev)
-def energy_mitigated(th):
-    ansatz(th, wires=range(num_qubits))
-    return qml.expval(H)
+@qml.qnode(dev_overlap)
+def hadamard_test_overlap(params):
+    """
+    Estimate the overlap ⟨HF|Ψ⟩ using the Hadamard test.
+    
+    An ancilla qubit controls which state is prepared:
+      |0⟩ → UCCSD state
+      |1⟩ → HF state
+    Interference on the ancilla encodes the real part of ⟨HF|Ψ⟩.
+    """
+    # Put ancilla in superposition
+    qml.H(wires=ancilla_wire)
 
-##############################################################################
-# 6) Evaluate energies
-##############################################################################
-E_ideal = energy_ideal(params)
-E_noisy = energy_noisy(params)
-E_mitig = energy_mitigated(params)
+    # Controlled preparation of |Ψ⟩ and |HF⟩
+    qml.ctrl(uccsd_circuit, control=ancilla_wire, control_values=0)(params)
+    qml.ctrl(hf_circuit, control=ancilla_wire, control_values=1)()
 
-##############################################################################
-# 7) Print results
-##############################################################################
-print("\n=== Results for H2 at 0.74 Å ===")
-print(f"Ideal VQE energy:      {E_ideal:.8f} Ha")
-print(f"Noisy VQE energy:      {E_noisy:.8f} Ha")
-print(f"ZNE-mitigated energy:  {E_mitig:.8f} Ha")
+    # Interference step
+    qml.H(wires=ancilla_wire)
+
+    # Measure ancilla probabilities
+    return qml.probs(wires=ancilla_wire)
+
+# Run the Hadamard test
+probs = hadamard_test_overlap(params)
+
+# Extract overlap: p(0) - p(1) gives Re⟨HF|Ψ⟩
+overlap = probs[0] - probs[1]
+print(f"⟨HF|Ψ⟩ = {overlap:.6f}")
