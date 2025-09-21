@@ -95,6 +95,7 @@ Use a simulator with GPUs support 🚀
 
 dev = qml.device("lightning.gpu", wires=num_qubits)
 
+
 @qml.qnode(dev)
 def circuit():
     # Initialize the HF state by applying X gates to occupied orbitals
