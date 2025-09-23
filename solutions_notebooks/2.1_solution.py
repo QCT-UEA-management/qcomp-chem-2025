@@ -93,6 +93,9 @@ At each step we measure the expectation value of the Hamiltonian ⟨H⟩.
 Use a simulator with GPUs support 🚀
 '''
 
+''' 💡 Please, follow always the following pattern to use the lightning.gpu device! '''
+import setup_gpu
+setup_gpu.assign_gpu()
 dev = qml.device("lightning.gpu", wires=num_qubits)
 
 
