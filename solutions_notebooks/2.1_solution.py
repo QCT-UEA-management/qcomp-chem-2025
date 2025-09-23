@@ -1,11 +1,3 @@
-'''
-
-Solution of exrcise 2.1
-TODO
-1. Use the workflow provided above to compute the Adapt-VQE Pennylane implementation for LiH. Follow previous notebooks to set proper number of active electrons and active orbitals. 
-2. Reduce computation time from the previous code by changing to the GPU backend simulator. 
-3. Add optimization in the computation of the expectation values. 
-'''
 
 import pennylane as qml
 import numpy as np
@@ -109,12 +101,9 @@ def circuit():
 Adaptive optimizer
 ------------------
 PennyLane provides a greedy AdaptiveOptimizer (optimizes only the newly added
-parameter). We also implemented a canonical AdaptiveOptimizer that re-optimizes
-all parameters each time a new operator is added. Students can switch between
-the two by commenting/uncommenting below.
+parameter). 
 '''
 opt = qml.optimize.AdaptiveOptimizer(param_steps=2) 
-# opt = AdaptiveOptimizer(param_steps=2)
 
 
 '''
@@ -142,7 +131,6 @@ while gradient >= 3e-4 and ite < max_iteration:
     print(f"  Gradient  : {gradient:.6f}")
     print(f"  ΔE        : {abs(energy - E_FCI):.6f}")  # difference from FCI
     print(f"  Elapsed   : {time.time() - start_time:.2f}s")
-    #print(qml.draw(circuit, decimals=None)())       # show circuit diagram
     print("-" * 40)
 
     ite += 1
@@ -160,8 +148,6 @@ After the optimization finishes, we report:
   - Comparison with FCI energy
 Optionally, the circuit can be decomposed into a universal gate set (CNOT + rotations).
 '''
-# circuit = qml.transforms.decompose(circuit, gate_set={qml.CNOT, qml.RX, qml.RY, qml.RZ})
-# print(qml.draw(circuit, decimals=None)())
 
 print("n = {:},  E = {:.8f} H, Largest Gradient = {:.4f}".format(ite, energy, gradient))
 print(f"time = {end_time - start_time} s")
