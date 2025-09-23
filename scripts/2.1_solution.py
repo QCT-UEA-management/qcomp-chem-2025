@@ -3,7 +3,6 @@ import pennylane as qml
 import numpy as np
 import time
 from pennylane import qchem
-from adaptive_optimizer import AdaptiveOptimizer   # our canonical ADAPT-VQE optimizer
 import pyscf
 
 
